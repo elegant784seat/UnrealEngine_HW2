@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "MechanicsHWCharacter.h"
+#include "Homework3/DepotTorch.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -16,6 +17,7 @@
 
 AMechanicsHWCharacter::AMechanicsHWCharacter() {
   PrimaryActorTick.bCanEverTick = true;
+  DepotTorch = CreateDefaultSubobject<UDepotTorch>(TEXT("DepotTorch"));
 
   // Set size for collision capsule
   GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
@@ -58,6 +60,8 @@ void AMechanicsHWCharacter::SetupPlayerInputComponent(
   // Set up action bindings
   if (UEnhancedInputComponent* EnhancedInputComponent = Cast<
     UEnhancedInputComponent>(PlayerInputComponent)) {
+    DepotTorch->BindInput(*EnhancedInputComponent);
+
     // Jumping
     EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this,
                                        &ACharacter::Jump);
@@ -186,7 +190,7 @@ void AMechanicsHWCharacter::Tick(float DeltaTime) {
     }
   }
 
-  if (GEngine && IsLocallyControlled()) {
+  if (GEngine && IsLocallyControlled() && !DepotTorch->IsAvailable()) {
     GEngine->AddOnScreenDebugMessage(
         1001,
         0.1f,

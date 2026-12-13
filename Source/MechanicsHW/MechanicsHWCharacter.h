@@ -14,6 +14,8 @@ struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
+class UDepotTorch;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInteraction);
 
 /**
@@ -129,4 +131,11 @@ protected:
 public:
   UPROPERTY(BlueprintReadOnly, Category = "Stamina")
   float Stamina = 100.0f;
+
+  UDepotTorch* GetDepotTorch() const { return DepotTorch; }
+
+private:
+  UPROPERTY(VisibleAnywhere, Category = "Torch")
+  TObjectPtr<UDepotTorch> DepotTorch;
+
 };
